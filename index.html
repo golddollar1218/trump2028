@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leather Jacket | $JACKET</title>
+  <meta name="description" content="Leather Jacket ($JACKET) — Jensen Huang's iconic leather jacket, now a memecoin on Robinhood Chain. @JensenHuang is live on X." />
+  <meta property="og:title" content="Leather Jacket | $JACKET" />
+  <meta property="og:description" content="Jensen Huang's leather jacket. @JensenHuang is live on X. $JACKET on Robinhood Chain." />
+  <meta property="og:image" content="logo.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="smoke-layer" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="header">
+    <a class="brand" href="index.html#hero">
+      <img src="logo.png" alt="Leather Jacket logo" class="brand-mark" />
+      <span class="brand-text">
+        <strong>Leather Jacket</strong> 
+        <em>$JACKET</em>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="index.html#about">About</a>
+      <a href="index.html#howtobuy">How to Buy</a>
+      <a href="index.html#chart">Chart</a>
+      <a href="index.html#join">Join Us</a>
+      <a class="nav-cta" href="https://app.uniswap.org/swap?chain=robinhood&outputCurrency=0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d" target="_blank" rel="noopener noreferrer">Buy $JACKET</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-beams" aria-hidden="true"></div>
+      <div class="hero-ring" aria-hidden="true"></div>
+
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Jensen Huang&rsquo;s Icon &middot; Robinhood Chain</p>
+        <h1 class="metal-title">
+          <span>Leather</span>
+          <span>Jacket</span>
+        </h1>
+        <p class="hero-lead">
+          The jacket that walked every keynote. Jensen Huang&rsquo;s leather jacket is lore —
+          and with <a class="inline-link" href="https://x.com/JensenHuang" target="_blank" rel="noopener noreferrer">@JensenHuang</a> now live on X, $JACKET launches on Robinhood Chain.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-chrome" href="https://app.uniswap.org/swap?chain=robinhood&outputCurrency=0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d" target="_blank" rel="noopener noreferrer">
+            <img src="icons/uniswap.svg" alt="" />
+            Buy on Uniswap
+          </a>
+          <a class="btn btn-outline" href="https://dexscreener.com/robinhood/0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d" target="_blank" rel="noopener noreferrer">
+            <img src="icons/dexscreener.svg" alt="" />
+            Chart
+          </a>
+          <a class="btn btn-ghost" href="https://x.com/Jacket_RH" target="_blank" rel="noopener noreferrer">
+            <img src="icons/x.svg" alt="" />
+            Follow
+          </a>
+        </div>
+        <div class="ca-row">
+          <span class="ca-label">Contract</span>
+          <code id="contractAddress">0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d</code>
+          <button type="button" class="copy-btn" id="copyCa" aria-label="Copy contract">Copy</button>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" data-delay="120">
+        <div class="jacket-stage" id="jacketStage">
+          <div class="jacket-glow"></div>
+          <img src="logo.png" alt="Leather Jacket" class="jacket-img" id="jacketImg" />
+          <div class="jacket-shadow"></div>
+        </div>
+        <div class="ticker-chip">
+          <span class="dot"></span>
+          <span>$JACKET</span>
+          <span class="sep">/</span>
+          <span>Robinhood</span>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <div class="zipper-divider" aria-hidden="true">
+      <div class="zipper-track"></div>
+      <div class="zipper-pull"></div>
+    </div>
+
+    <section class="section about" id="about">
+      <div class="section-inner">
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="frame-chrome">
+              <img src="logo.png" alt="Leather Jacket detail" />
+              <div class="frame-shine"></div>
+            </div>
+          </div>
+          <div class="about-copy reveal" data-delay="100">
+            <p class="eyebrow">About</p>
+            <h2 class="section-title">The jacket. The legend. The coin.</h2>
+            <p>
+              Jensen Huang&rsquo;s black leather jacket is more than a fit — it&rsquo;s a cultural signal.
+              Stage lights. Keynotes. That unmistakable silhouette. Now it lives on-chain as $JACKET
+              on Robinhood Chain.
+            </p>
+            <p>
+              Timing matters. <a class="inline-link" href="https://x.com/JensenHuang" target="_blank" rel="noopener noreferrer">@JensenHuang</a> is finally live on X —
+              so the community zips up, ships the token, and rides the moment.
+            </p>
+            <ul class="trait-list">
+              <li>
+                <strong>Chain</strong>
+                <span>Robinhood</span>
+              </li>
+              <li>
+                <strong>Name</strong>
+                <span>Leather Jacket</span>
+              </li>
+              <li>
+                <strong>Symbol</strong>
+                <span>$JACKET</span>
+              </li>
+              <li>
+                <strong>Muse</strong>
+                <span>Jensen Huang</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section howtobuy" id="howtobuy">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="eyebrow">How to Buy</p>
+          <h2 class="section-title">Four steps. Full throttle.</h2>
+          <p class="section-lead">@JensenHuang is live. Get on Robinhood Chain, open Uniswap, and zip into $JACKET.</p>
+        </div>
+
+        <ol class="buy-steps">
+          <li class="buy-step reveal" data-delay="0">
+            <span class="step-num">01</span>
+            <h3>Wallet Ready</h3>
+            <p>Use a wallet that supports Robinhood Chain. Fund it and switch networks.</p>
+          </li>
+          <li class="buy-step reveal" data-delay="80">
+            <span class="step-num">02</span>
+            <h3>Open Uniswap</h3>
+            <p>Head to Uniswap, select Robinhood Chain, and paste the official $JACKET contract.</p>
+          </li>
+          <li class="buy-step reveal" data-delay="160">
+            <span class="step-num">03</span>
+            <h3>Swap for $JACKET</h3>
+            <p>Confirm the token details, set your amount, and complete the swap.</p>
+          </li>
+          <li class="buy-step reveal" data-delay="240">
+            <span class="step-num">04</span>
+            <h3>Track the Chart</h3>
+            <p>Follow live price action on DexScreener and ride with the community.</p>
+          </li>
+        </ol>
+
+        <div class="buy-links reveal">
+          <a class="link-tile" href="https://app.uniswap.org/swap?chain=robinhood&outputCurrency=0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d" target="_blank" rel="noopener noreferrer">
+            <img src="icons/uniswap.svg" alt="" />
+            <div>
+              <strong>Uniswap</strong>
+              <span>Trade on Robinhood Chain</span>
+            </div>
+          </a>
+          <a class="link-tile" href="https://dexscreener.com/robinhood/0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d" target="_blank" rel="noopener noreferrer">
+            <img src="icons/dexscreener.svg" alt="" />
+            <div>
+              <strong>DexScreener</strong>
+              <span>Live Robinhood charts</span>
+            </div>
+          </a>
+          <a class="link-tile" href="https://x.com/Jacket_RH" target="_blank" rel="noopener noreferrer">
+            <img src="icons/x.svg" alt="" />
+            <div>
+              <strong>X</strong>
+              <span>@Jacket_RH</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section chart" id="chart">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="eyebrow">Live Chart</p>
+          <h2 class="section-title">DexScreener on Robinhood</h2>
+          <p class="section-lead">Embedded chart feed for Robinhood Chain pairs.</p>
+        </div>
+
+        <div class="chart-frame reveal">
+          <div class="chart-chrome-bar">
+            <span class="pulse"></span>
+            <span>dexscreener.com/robinhood/0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d</span>
+            <a href="https://dexscreener.com/robinhood/0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+          <iframe
+            id="dexEmbed"
+            title="DexScreener Robinhood Chart"
+            src="https://dexscreener.com/robinhood/0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d?embed=1&theme=dark&trades=0&info=0"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section join" id="join">
+      <div class="join-banner-wrap reveal">
+        <img src="banner.png" alt="Leather Jacket banner" class="join-banner" />
+        <div class="join-banner-veil"></div>
+      </div>
+
+      <div class="section-inner join-content">
+        <div class="join-copy reveal">
+          <p class="eyebrow">Join Us</p>
+          <h2 class="section-title metal-title-sm">He&rsquo;s live. So are we.</h2>
+          <p class="section-lead">
+            Jensen Huang just hit X as <a class="inline-link" href="https://x.com/JensenHuang" target="_blank" rel="noopener noreferrer">@JensenHuang</a>.
+            Follow the jacket community, watch the chart, and ride $JACKET on Robinhood Chain.
+          </p>
+          <div class="join-actions">
+            <a class="btn btn-chrome" href="https://x.com/Jacket_RH" target="_blank" rel="noopener noreferrer">
+              <img src="icons/x.svg" alt="" />
+              Follow @Jacket_RH
+            </a>
+            <a class="btn btn-outline" href="https://x.com/JensenHuang" target="_blank" rel="noopener noreferrer">
+              <img src="icons/x.svg" alt="" />
+              @JensenHuang
+            </a>
+            <a class="btn btn-outline" href="https://dexscreener.com/robinhood/0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d" target="_blank" rel="noopener noreferrer">
+              <img src="icons/dexscreener.svg" alt="" />
+              DexScreener
+            </a>
+            <a class="btn btn-outline" href="https://app.uniswap.org/swap?chain=robinhood&outputCurrency=0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d" target="_blank" rel="noopener noreferrer">
+              <img src="icons/uniswap.svg" alt="" />
+              Uniswap
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand-footer" href="index.html#hero">
+        <img src="logo.png" alt="" class="brand-mark" />
+        <span>
+          <strong>Leather Jacket</strong>
+          <em>$JACKET</em>
+        </span>
+      </a>
+      <p class="disclaimer">
+        $JACKET is a memecoin with no intrinsic value or expectation of financial return.
+        Trade responsibly. Not financial advice.
+      </p>
+      <div class="footer-socials">
+        <a href="https://x.com/Jacket_RH" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <img src="icons/x.svg" alt="" />
+        </a>
+        <a href="https://dexscreener.com/robinhood/0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d" target="_blank" rel="noopener noreferrer" aria-label="DexScreener">
+          <img src="icons/dexscreener.svg" alt="" />
+        </a>
+        <a href="https://app.uniswap.org/swap?chain=robinhood&outputCurrency=0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d" target="_blank" rel="noopener noreferrer" aria-label="Uniswap">
+          <img src="icons/uniswap.svg" alt="" />
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
