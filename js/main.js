@@ -1,11 +1,8 @@
 (() => {
   "use strict";
 
-  // Update when the official pair / contract is live
   const CONFIG = {
-    contract: "0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d",
-    dexChain: "robinhood",
-    dexPair: "0x9bd0a4f60b5a0443e99a7e5774e6e45bd341d08d",
+    contract: "TBA",
   };
 
   const header = document.getElementById("header");
@@ -13,7 +10,6 @@
   const navToggle = document.getElementById("navToggle");
   const contractEl = document.getElementById("contractAddress");
   const copyBtn = document.getElementById("copyCa");
-  const dexEmbed = document.getElementById("dexEmbed");
   const jacketStage = document.getElementById("jacketStage");
   const canvas = document.getElementById("fxCanvas");
 
@@ -21,14 +17,6 @@
     contractEl.textContent = CONFIG.contract || "TBA";
   }
 
-  if (dexEmbed) {
-    const path = CONFIG.dexPair
-      ? `${CONFIG.dexChain}/${CONFIG.dexPair}`
-      : CONFIG.dexChain;
-    dexEmbed.src = `https://dexscreener.com/${path}?embed=1&theme=dark&trades=0&info=0`;
-  }
-
-  // Header scroll
   const onScrollHeader = () => {
     if (!header) return;
     header.classList.toggle("scrolled", window.scrollY > 20);
@@ -36,7 +24,6 @@
   onScrollHeader();
   window.addEventListener("scroll", onScrollHeader, { passive: true });
 
-  // Mobile nav
   if (navToggle && nav) {
     navToggle.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
@@ -56,9 +43,8 @@
     });
   }
 
-  // Active nav
   const sections = [...document.querySelectorAll("section[id]")];
-  const navLinks = [...document.querySelectorAll(".nav a[href^='#']")];
+  const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
 
   const setActiveNav = () => {
     const y = window.scrollY + 140;
@@ -73,7 +59,6 @@
   setActiveNav();
   window.addEventListener("scroll", setActiveNav, { passive: true });
 
-  // Copy contract
   if (copyBtn && contractEl) {
     copyBtn.addEventListener("click", async () => {
       const value = contractEl.textContent.trim();
@@ -94,7 +79,6 @@
     });
   }
 
-  // Reveal on scroll
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
@@ -113,7 +97,6 @@
     reveals.forEach((el) => el.classList.add("in"));
   }
 
-  // Jacket tilt
   if (jacketStage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const max = 10;
     jacketStage.addEventListener("pointermove", (e) => {
@@ -127,7 +110,6 @@
     });
   }
 
-  // Canvas particles — chrome dust / leather spark
   if (canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const ctx = canvas.getContext("2d");
     let width = 0;
@@ -142,15 +124,19 @@
       particles = Array.from({ length: count }, () => spawn(true));
     };
 
-    const spawn = (randomY = false) => ({
-      x: Math.random() * width,
-      y: randomY ? Math.random() * height : height + Math.random() * 40,
-      r: Math.random() * 1.6 + 0.3,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: -Math.random() * 0.45 - 0.1,
-      a: Math.random() * 0.35 + 0.05,
-      life: Math.random() * 1,
-    });
+    const spawn = (randomY = false) => {
+      const ice = Math.random() > 0.55;
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : height + Math.random() * 40,
+        r: Math.random() * 1.6 + 0.3,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -Math.random() * 0.45 - 0.1,
+        a: Math.random() * 0.28 + 0.06,
+        life: Math.random() * 1,
+        color: ice ? "47, 74, 102" : "225, 29, 46",
+      };
+    };
 
     const tick = () => {
       ctx.clearRect(0, 0, width, height);
@@ -164,7 +150,7 @@
           continue;
         }
         ctx.beginPath();
-        ctx.fillStyle = `rgba(210, 210, 215, ${p.a})`;
+        ctx.fillStyle = `rgba(${p.color}, ${p.a})`;
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
@@ -183,7 +169,6 @@
     });
   }
 
-  // Parallax light on hero beams via mouse
   const beams = document.querySelector(".hero-beams");
   if (beams && window.matchMedia("(pointer: fine)").matches) {
     window.addEventListener(
@@ -192,8 +177,8 @@
         const x = (e.clientX / window.innerWidth) * 100;
         const y = (e.clientY / window.innerHeight) * 100;
         beams.style.background = `
-          conic-gradient(from 210deg at ${70 + x * 0.08}% ${15 + y * 0.05}%, transparent 0deg, rgba(220,220,225,0.1) 18deg, transparent 42deg),
-          linear-gradient(115deg, transparent 55%, rgba(180,175,165,0.05) 70%, transparent 85%)
+          conic-gradient(from 210deg at ${70 + x * 0.08}% ${15 + y * 0.05}%, transparent 0deg, rgba(126,182,217,0.28) 18deg, transparent 42deg),
+          linear-gradient(115deg, transparent 55%, rgba(225,29,46,0.1) 70%, transparent 85%)
         `;
       },
       { passive: true }
